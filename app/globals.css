@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --card: #f3f4f6;
+  --accent: #3b82f6;
+  --navbar-bg: #fff3ee;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --bg: #0f172a;
+  --text: #e2e8f0;
+  --card: #1e293b;
+  --accent: #60a5fa;
+  --navbar-bg: #16213e;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.navbar {
+  padding: 8px calc(var(--spacing) * 4);
+  justify-content: space-between;
+  display: flex;
+  background-color: var(--navbar-bg) !important;
+  transition: background-color 0.3s;
+  align-items: center;
+  transition: background-color 0.3s;
+}
+
+
+/* Utilidades personalizadas */
+@utility bg-base {
+  background-color: var(--bg);
+}
+@utility bg-card {
+  background-color: var(--card);
+}
+@utility text-main {
+  color: var(--text);
+}
+@utility text-brand {
+  color: var(--accent);
+}
+/* =========================================
+   Theme Toggle
+   ========================================= */
+
+.theme-toggle {
+  position: relative;
+  overflow: hidden;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid #0000001c;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .theme-toggle {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    inset 0 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+  box-shadow:
+    0 12px 40px #000000b0,
+    inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+.theme-toggle:before {
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(#00000059 0%, #0000 100%);
+  border-radius: 9999px 9999px 0 0;
+  height: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.theme-toggle:after {
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(221deg, #19096aa8 0%, #0000 100%);
+  position: absolute;
+  inset: 0;
+}
+
+/* Mancha azul en modo oscuro */
+.dark .theme-toggle::after {
+  background: linear-gradient(47deg, #c5901880 0%, #de000005 50%);
+}
+
+.theme-toggle .theme-toggle-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  z-index: 1;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+}
+
+.theme-toggle-skeleton {
+  width: 3rem;
+  height: 3rem;
+  visibility: hidden;
 }
