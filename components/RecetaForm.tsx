@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { apiFetch } from "@/lib/apiFetch";
 
 export function RecetaForm() {
   const [formData, setFormData] = useState({
@@ -20,7 +21,7 @@ export function RecetaForm() {
     setSuccess(false);
 
     try {
-      const res = await fetch("/api/recetas", {
+      const res = await apiFetch("/api/public/recetas", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
