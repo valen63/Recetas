@@ -16,6 +16,7 @@ export function NavBar() {
 
   return (
     <>
+      <div className="navback max-w"></div>
       <nav className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-4 bg-base/80 backdrop-blur-sm border-b border-white/10">
         <a href="/">
           <img
@@ -73,21 +74,21 @@ export function NavBar() {
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Abrir menú"
-          className="w-10 h-10 flex items-center justify-center rounded-lg bg-card hover:opacity-80 transition"
+          className="w-10 h-10 flex items-center justify-center rounded-lg bg-card hover:opacity-80 transition border border-[var(--text)]"
         >
           <div className="flex flex-col gap-1.5">
             <span
-              className={`block w-6 h-0.5 bg-main transition-transform duration-300 ${
+              className={`block w-6 h-0.75 rounded-full transition-transform duration-300 hamb${
                 menuOpen ? "rotate-45 translate-y-2" : ""
               }`}
             />
             <span
-              className={`block w-6 h-0.5 bg-main transition-opacity duration-300 ${
+              className={`block w-6 h-0.75 rounded-full hamb transition-opacity duration-300 ${
                 menuOpen ? "opacity-0" : ""
               }`}
             />
             <span
-              className={`block w-6 h-0.5 bg-main transition-transform duration-300 ${
+              className={`block w-6 h-0.75 rounded-full hamb transition-transform duration-300 ${
                 menuOpen ? "-rotate-45 -translate-y-2" : ""
               }`}
             />
@@ -111,7 +112,7 @@ export function NavBar() {
           <a
             href="/CrearReceta"
             onClick={() => setMenuOpen(false)}
-            className="text-main hover:text-brand transition font-medium text-lg py-2 border-b border-white/10"
+            className="text-main hover:text-brand transition font-medium text-lg py-2 border-b border-[var(--text)]"
           >
             Crear Receta
           </a>

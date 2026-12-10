@@ -7,7 +7,8 @@ export async function GET() {
   try {
     await connectDB();
     const recetas = await Receta.find().sort({ createdAt: -1 });
-    return NextResponse.json(recetas);
+    // return NextResponse.json(recetas);
+    return NextResponse.json([]);
   } catch (e: any) {
     return NextResponse.json({ error: e.message }, { status: 500 });
   }
