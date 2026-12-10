@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { apiFetch } from "@/lib/apiFetch";
 
 export function Recipes() {
   const [recetas, setRecetas] = useState<any[]>([]);
@@ -11,7 +12,7 @@ export function Recipes() {
   useEffect(() => {
     async function cargarRecetas() {
       try {
-        const res = await fetch("/api/public/recetas");
+        const res = await apiFetch("/api/public/recetas");
         
         if (!res.ok) {
           const errorData = await res.json().catch(() => ({}));
