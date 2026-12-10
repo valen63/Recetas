@@ -5,7 +5,8 @@
 :root {
   --bg: #ffffff;
   --text: #1a1a1a;
-  --card: #f3f4f6;
+  --card: #e1e1e1;
+  --card-opo:#7676764f;
   --accent: #3b82f6;
   --navbar-bg: #fff3ee;
 }
@@ -14,6 +15,7 @@
   --bg: #0f172a;
   --text: #e2e8f0;
   --card: #1e293b;
+  --card-opo:#62000000;
   --accent: #60a5fa;
   --navbar-bg: #16213e;
 }
@@ -36,6 +38,14 @@ body {
   transition: background-color 0.3s;
 }
 
+.navback {
+  height: 50px;
+  padding-bottom: 70px;
+  background: linear-gradient(180deg, var(--card) 0%, var(--card-opo) 100%) !important;
+}
+.hamb{
+  background-color:  var(--text);
+}
 
 /* Utilidades personalizadas */
 @utility bg-base {
@@ -114,7 +124,6 @@ body {
   inset: 0;
 }
 
-/* Mancha azul en modo oscuro */
 .dark .theme-toggle::after {
   background: linear-gradient(47deg, #c5901880 0%, #de000005 50%);
 }
