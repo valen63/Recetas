@@ -6,18 +6,20 @@
   --bg: #ffffff;
   --text: #1a1a1a;
   --card: #e1e1e1;
-  --card-opo:#7676764f;
+  --card-opo: #7676764f;
   --accent: #3b82f6;
   --navbar-bg: #fff3ee;
+  --form-bt1: #3b82f6;
 }
 
 .dark {
   --bg: #0f172a;
   --text: #e2e8f0;
   --card: #1e293b;
-  --card-opo:#62000000;
+  --card-opo: #62000000;
   --accent: #60a5fa;
   --navbar-bg: #16213e;
+  --form-bt1: #169e90;
 }
 
 body {
@@ -40,11 +42,15 @@ body {
 
 .navback {
   height: 50px;
-  padding-bottom: 70px;
-  background: linear-gradient(180deg, var(--card) 0%, var(--card-opo) 100%) !important;
+  margin-bottom: 20px;
+  background: linear-gradient(
+    180deg,
+    var(--card) 0%,
+    var(--card-opo) 100%
+  ) !important;
 }
-.hamb{
-  background-color:  var(--text);
+.hamb {
+  background-color: var(--text);
 }
 
 /* Utilidades personalizadas */
@@ -60,6 +66,16 @@ body {
 @utility text-brand {
   color: var(--accent);
 }
+@utility bg-form-bt1 {
+  background-color: var(--form-bt1);
+}
+@utility border-board {
+  border-bottom: 2px solid var(--text);
+}
+@utility border-main {
+  border: 1px solid var(--text);
+}
+
 /* =========================================
    Theme Toggle
    ========================================= */

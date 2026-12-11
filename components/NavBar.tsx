@@ -110,7 +110,7 @@ export function NavBar() {
       >
         <div className="flex flex-col p-6 gap-4 mt-16">
           <a
-            href="/CrearReceta"
+            href="/NewRecipe"
             onClick={() => setMenuOpen(false)}
             className="text-main hover:text-brand transition font-medium text-lg py-2 border-b border-[var(--text)]"
           >
