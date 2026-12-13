@@ -20,7 +20,7 @@ export function NavBar() {
       <nav className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-4 bg-base/80 backdrop-blur-sm border-b border-white/10">
         <a href="/">
           <img
-            src={isDark ? "/logod.png" : "/logo.png"}
+            src={isDark ? "/imagen/BigotitosD.png" : "/imagen/Bigotitos.png"}
             alt="Logo"
             className="h-10 w-auto"
             style={{ height: "50px" }}
@@ -110,7 +110,7 @@ export function NavBar() {
       >
         <div className="flex flex-col p-6 gap-4 mt-16">
           <a
-            href="/CrearReceta"
+            href="/NewRecipe"
             onClick={() => setMenuOpen(false)}
             className="text-main hover:text-brand transition font-medium text-lg py-2 border-b border-[var(--text)]"
           >
