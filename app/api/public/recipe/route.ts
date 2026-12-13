@@ -19,7 +19,6 @@ export async function POST(req: Request) {
   try {
     await connectDB();
     const body = await req.json();
-    console.log(body);
     const nueva = await Receta.create({
       name: body.name,
       description: body.description,
@@ -31,7 +30,6 @@ export async function POST(req: Request) {
     });
     return NextResponse.json(nueva, { status: 201 });
   } catch (e: any) {
-    console.error(e);
     return NextResponse.json({ error: e.message }, { status: 500 });
   }
 }
