@@ -41,6 +41,9 @@ interface IngredientsFieldsProps {
 export default function IngredientsFields({
   ingredients,
   onIngredientsChange,
+  sections, setSections,
+  hasSections,
+  setHasSections,
 }: IngredientsFieldsProps) {
   const [newIngredient, setNewIngredient] = useState<Ingredient>({
     name: "",
@@ -48,9 +51,6 @@ export default function IngredientsFields({
     unit: "",
     section: "",
   });
-
-  const [sections, setSections] = useState<string[]>([]);
-  const [hasSections, setHasSections] = useState(false);
   const [newSection, setNewSection] = useState("");
 
   const handleToggleSections = () => {
@@ -81,14 +81,6 @@ export default function IngredientsFields({
     if (newIngredient.name.trim()) {
       setNewIngredient((prev) => ({ ...prev, section: trimmedName }));
     }
-  };
-
-  const removeSection = (sectionName: string) => {
-    setSections(sections.filter((s) => s !== sectionName));
-
-    // Remover el ingrediente en esa sección
-    const filtered = ingredients.filter((ing) => ing.section !== sectionName);
-    onIngredientsChange(filtered);
   };
 
   const addIngredient = () => {
@@ -151,23 +143,13 @@ export default function IngredientsFields({
       {/* ====== MODO CON SECCIONES ====== */}
       {hasSections && (
         <div className="mb-4">
-          <h4 className="text-main mb-2 font-medium">
+          <h4 className="text-main font-medium">
             Secciones de la receta {/* Lista de secciones */}
-            {sections.length > 0 && (
+          </h4>
+          {sections.length > 0 && (
               <div className="flex items-center gap-2 mb-3 mt-3">
-                {sections.map((sectionName) => (
-                  <div
-                    key={sectionName}
-                    onClick={() => removeSection(sectionName)}
-                    className="border-main cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-card/50 text-main hover:bg-black/26 hover:text-red-700 font-bold transition-colors"
-                  >
-                    <span>{sectionName}</span>
-                    <span className="text-red-500">×</span>
-                  </div>
-                ))}
               </div>
             )}
-          </h4>
 
           <div className="flex gap-2 items-center mb-3 flex-wrap">
             <input
@@ -191,12 +173,13 @@ export default function IngredientsFields({
               + Agregar sección
             </button>
           </div>
+          
         </div>
       )}
 
       {/* ====== FORMULARIO INGREDIENTE ====== */}
       {(!hasSections || sections.length > 0) && (
-        <div className="flex gap-2 items-center mb-2 flex-wrap space-y-2">
+        <div className="grid grid-cols-3 auto-rows-auto gap-4">
           <input
             type="text"
             placeholder="Ingrediente"
@@ -205,7 +188,7 @@ export default function IngredientsFields({
               updateNewIngredientField("name", toTitleCase(e.target.value))
             }
             onKeyDown={handleKeyPress}
-            className="w-1/4 px-4 py-3 rounded-lg bg-card text-main border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand"
+            className="px-4 py-3 rounded-lg bg-card text-main border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand"
           />
           <input
             type="number"
@@ -213,13 +196,12 @@ export default function IngredientsFields({
             value={newIngredient.amount}
             onChange={(e) => updateNewIngredientField("amount", e.target.value)}
             onKeyDown={handleKeyPress}
-            className="w-1/5 px-4 py-3 rounded-lg bg-card text-main border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand"
+            className="px-4 py-3 rounded-lg bg-card text-main border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand"
           />
           <select
             value={newIngredient.unit}
             onChange={(e) => updateNewIngredientField("unit", e.target.value)}
-            onKeyDown={handleKeyPress}
-            className="w-1/4 px-4 py-3 rounded-lg bg-card text-main border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand"
+            className="px-4 py-3 rounded-lg bg-card text-main border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand"
           >
             {UNITS.map((unit) => (
               <option key={unit} value={unit}>
@@ -231,12 +213,11 @@ export default function IngredientsFields({
           {/* Select de sección */}
           {hasSections && sections.length > 0 && (
             <select
-              value={newIngredient.section}
+              value={newIngredient.section || sections[sections.length - 1]}
               onChange={(e) =>
                 updateNewIngredientField("section", e.target.value)
               }
-              onKeyDown={handleKeyPress}
-              className="w-1/4 px-4 py-3 rounded-lg bg-card text-main border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand"
+              className="px-4 py-3 rounded-lg bg-card text-main border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand"
             >
               {sections.map((sectionName) => (
                 <option key={sectionName} value={sectionName}>
@@ -249,7 +230,7 @@ export default function IngredientsFields({
           <button
             type="button"
             onClick={addIngredient}
-            className="px-4 py-3 rounded-lg bg-[var(--form-bt1)] text-white font-bold hover:opacity-90 hover:scale-105 cursor-pointer transition-all duration-200"
+            className="col-span-2 px-4 py-3 rounded-lg bg-[var(--form-bt1)] text-white font-bold hover:opacity-90 hover:scale-105 cursor-pointer transition-all duration-200"
           >
             + Agregar ingrediente
           </button>

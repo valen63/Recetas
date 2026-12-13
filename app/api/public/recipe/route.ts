@@ -19,17 +19,19 @@ export async function POST(req: Request) {
   try {
     await connectDB();
     const body = await req.json();
-
+    console.log(body);
     const nueva = await Receta.create({
-      nombre: body.nombre,
-      ingredientes: body.ingredientes || [],
-      tiempoMinutos: body.tiempoMinutos || 0,
-      pasos: body.pasos || "",
-      imagen: body.imagen || "",
+      name: body.name,
+      description: body.description,
+      ingredients: body.ingredients || [],
+      timeMinutes: body.timeMinutes || 0,
+      steps: body.steps || "",
+      image: body.image || [],
+      kword: body.kword || "",
     });
-
     return NextResponse.json(nueva, { status: 201 });
   } catch (e: any) {
+    console.error(e);
     return NextResponse.json({ error: e.message }, { status: 500 });
   }
 }

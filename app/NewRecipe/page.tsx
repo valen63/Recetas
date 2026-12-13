@@ -7,12 +7,7 @@ export default async function RecetasPage() {
   return (
     <main className="min-h-screen bg-base p-6">
       <NavBar />
-      <div className="max-w-2xl mx-auto">
-        <h1 className="text-3xl font-bold text-main mb-8">
-          Nueva Receta
-        </h1>
-        <RecipeForm />
-      </div>
+      <RecipeForm />
     </main>
   );
 }
